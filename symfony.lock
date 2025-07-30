@@ -35,6 +35,9 @@
             "migrations/.gitignore"
         ]
     },
+    "evotodi/seed-bundle": {
+        "version": "7.3"
+    },
     "symfony/console": {
         "version": "7.3",
         "recipe": {

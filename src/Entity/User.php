@@ -6,9 +6,11 @@ use App\Repository\UserRepository;
 use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-class User
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -30,7 +32,7 @@ class User
     #[ORM\Column(type: Types::BIGINT)]
     private ?string $loyalty_points = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?DateTime $created_at = null;
 
     public function getId(): ?int
@@ -71,7 +73,11 @@ class User
 
     public function getRoles(): array
     {
-        return $this->roles;
+        // This ensures that every user has the USER role
+        $roles = $this->roles;
+        $roles[] = 'USER';
+
+        return array_unique($roles);
     }
 
     public function setRoles(array $roles): static
@@ -108,5 +114,15 @@ class User
     public function getCreatedAt(): ?DateTime
     {
         return $this->created_at;
+    }
+
+    public function eraseCredentials(): void
+    {
+        // Currently nothing is needed here.
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return $this->email;
     }
 }
