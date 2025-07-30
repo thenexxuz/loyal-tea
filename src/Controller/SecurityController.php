@@ -27,4 +27,12 @@ class SecurityController extends AbstractController
     {
         // Logout is handled by Symfony's security system
     }
+
+    #[Route('/access-denied', name: 'app_access_denied')]
+    public function accessDenied(): Response
+    {
+        $response = $this->render('security/access_denied.html.twig');
+        $response->setStatusCode(Response::HTTP_FORBIDDEN);
+        return $response;
+    }
 }
