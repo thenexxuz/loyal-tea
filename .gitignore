@@ -11,3 +11,7 @@
 ###< symfony/framework-bundle ###
 
 .idea/
+
+supervisord.log
+
+supervisord.pid
