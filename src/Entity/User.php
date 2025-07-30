@@ -75,7 +75,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // This ensures that every user has the USER role
         $roles = $this->roles;
-        $roles[] = 'USER';
+        $roles[] = 'ROLE_USER';
 
         return array_unique($roles);
     }
