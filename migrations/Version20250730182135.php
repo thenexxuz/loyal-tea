@@ -27,7 +27,7 @@ final class Version20250730182135 extends AbstractMigration
                 username VARCHAR(255) NOT NULL,
                 roles JSON NOT NULL,
                 password VARCHAR(255) NOT NULL,
-                loyalty_points BIGINT UNSIGNED NOT NULL,
+                loyalty_points BIGINT UNSIGNED NOT NULL DEFAULT 0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             ) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB
         ');
