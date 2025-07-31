@@ -7,8 +7,104 @@
         <div class="row">
             <div class="col-md-12">
                 <h1>Your Rewards!</h1>
-
+                <p>
+                    Your point total is: {{ app.user.getLoyaltyPoints() }}
+                </p>
+                <div>
+                    <h3>Available Rewards</h3>
+                    <table class="table table-striped table-hover" id="availableRewards">
+                        <thead>
+                        <tr>
+                            <td>
+                                Reward
+                            </td>
+                            <td>
+                                Point Amt
+                            </td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for reward in rewards %}
+                            <tr class="reward" data-reward-id="{{ reward.getId() }}" data-reward-name="{{ reward.name }}">
+                                <td>
+                                    {{ reward.name }}
+                                </td>
+                                <td>
+                                    {{ reward.getPointAmt() }}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="2">
+                                    No Rewards available currently
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3>Redeemed Rewards</h3>
+                    <table class="table table-striped table-hover">
+                        <thead>
+                        <tr>
+                            <td>
+                                Reward
+                            </td>
+                            <td>
+                                Redeemed On
+                            </td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for reward in redeemedRewards %}
+                            <tr>
+                                <td>
+                                    {{ reward.name }}
+                                </td>
+                                <td>
+                                    {{ reward.redeemed_on }}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="2">
+                                    No redeemed rewards yet
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
+    <div id="qr-modal" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Scan QR to Redeem</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p><div id="qr"></div></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    <script type="application/javascript">
+        $('#qr-modal').modal('hide');
+        $('#availableRewards').on('click', '.reward', function() {
+            $('#qr-modal').modal('show');
+            $('#qr').html("<img src=\"http://api.qrserver.com/v1/create-qr-code/?data='"+encodeURI("http://localhost:8000/redeem/{{ app.user.id }}/"+$(this).data('reward-id'))+"&size=450x450\" />");
+        });
+    </script>
 {% endblock %}

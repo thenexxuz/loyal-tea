@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\RewardRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RewardRepository::class)]
@@ -28,7 +30,18 @@ class Reward
     #[ORM\Column]
     private ?bool $multiple = null;
 
-    public function getId(): ?int
+    /**
+     * @var Collection<int, RewardHistory>
+     */
+    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'reward_id')]
+    private Collection $rewardsHistory;
+
+    public function __construct()
+    {
+        $this->rewardsHistory = new ArrayCollection();
+    }
+
+    public function getId(): ?string
     {
         return $this->id;
     }
@@ -96,6 +109,36 @@ class Reward
     public function setMultiple(bool $multiple): static
     {
         $this->multiple = $multiple;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RewardHistory>
+     */
+    public function getRewardsHistory(): Collection
+    {
+        return $this->rewardsHistory;
+    }
+
+    public function addRewardsHistory(RewardHistory $rewardsHistory): static
+    {
+        if (!$this->rewardsHistory->contains($rewardsHistory)) {
+            $this->rewardsHistory->add($rewardsHistory);
+            $rewardsHistory->setRewardId($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRewardsHistory(RewardHistory $rewardsHistory): static
+    {
+        if ($this->rewardsHistory->removeElement($rewardsHistory)) {
+            // set the owning side to null (unless already changed)
+            if ($rewardsHistory->getRewardId() === $this) {
+                $rewardsHistory->setRewardId(null);
+            }
+        }
 
         return $this;
     }

@@ -51,7 +51,7 @@ class UserSeed extends Seed
                 'username' => 'admin',
                 'roles' => ['ROLE_ADMIN'],
                 'password' => 'L0yal-T',
-                'loyalty_points' => 0,
+                'loyalty_points' => 5000,
 
             ],
 
