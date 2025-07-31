@@ -1,0 +1,22 @@
+security:
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+    providers:
+        users:
+            entity: { class: App\Entity\User, property: username }
+    firewalls:
+        main:
+            pattern: ^/
+            form_login:
+                login_path: app_login
+                check_path: app_login
+            logout:
+                path: app_logout
+                target: app_home
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN } # Restrict admin routes
+        - { path: ^/rewards, roles: ROLE_USER } # Restrict user routes
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: PUBLIC_ACCESS }
+    access_denied_url: /access-denied
