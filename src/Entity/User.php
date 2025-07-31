@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Repository\UserRepository;
 use DateTime;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -35,7 +37,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?DateTime $created_at = null;
 
-    public function getId(): ?int
+    /**
+     * @var Collection<int, RewardHistory>
+     */
+    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'user_id')]
+    private Collection $rewardsHistory;
+
+    public function __construct()
+    {
+        $this->rewardsHistory = new ArrayCollection();
+    }
+
+    public function getId(): ?string
     {
         return $this->id;
     }
@@ -124,5 +137,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserIdentifier(): string
     {
         return $this->email;
+    }
+
+    /**
+     * @return Collection<int, RewardHistory>
+     */
+    public function getRewardsHistory(): Collection
+    {
+        return $this->rewardsHistory;
+    }
+
+    public function addRewardsHistory(RewardHistory $rewardsHistory): static
+    {
+        if (!$this->rewardsHistory->contains($rewardsHistory)) {
+            $this->rewardsHistory->add($rewardsHistory);
+            $rewardsHistory->setUserId($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRewardsHistory(RewardHistory $rewardsHistory): static
+    {
+        if ($this->rewardsHistory->removeElement($rewardsHistory)) {
+            // set the owning side to null (unless already changed)
+            if ($rewardsHistory->getUserId() === $this) {
+                $rewardsHistory->setUserId(null);
+            }
+        }
+
+        return $this;
     }
 }
