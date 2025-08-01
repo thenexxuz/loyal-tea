@@ -11,8 +11,9 @@ use Doctrine\ORM\Mapping as ORM;
 class Reward
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(type: 'guid')]
+    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
+    #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
     private ?string $id = null;
 
     #[ORM\Column(length: 255)]
@@ -125,7 +126,7 @@ class Reward
     {
         if (!$this->rewardsHistory->contains($rewardsHistory)) {
             $this->rewardsHistory->add($rewardsHistory);
-            $rewardsHistory->setRewardId($this);
+            $rewardsHistory->setReward($this);
         }
 
         return $this;
@@ -135,8 +136,8 @@ class Reward
     {
         if ($this->rewardsHistory->removeElement($rewardsHistory)) {
             // set the owning side to null (unless already changed)
-            if ($rewardsHistory->getRewardId() === $this) {
-                $rewardsHistory->setRewardId(null);
+            if ($rewardsHistory->getReward() === $this) {
+                $rewardsHistory->setReward(null);
             }
         }
 

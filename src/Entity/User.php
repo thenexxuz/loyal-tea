@@ -15,8 +15,9 @@ use Symfony\Component\Security\Core\User\UserInterface;
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(type: 'guid')]
+    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
+    #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
     private ?string $id = null;
 
     #[ORM\Column(length: 255)]
@@ -25,7 +26,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $username = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'json')]
     private array $roles = [];
 
     #[ORM\Column(length: 255)]
@@ -40,12 +41,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, RewardHistory>
      */
-    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'user_id')]
-    private Collection $rewardsHistory;
+    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'user')]
+    private Collection $rewardHistory;
 
     public function __construct()
     {
-        $this->rewardsHistory = new ArrayCollection();
+        $this->rewardHistory = new ArrayCollection();
     }
 
     public function getId(): ?string
@@ -142,27 +143,27 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, RewardHistory>
      */
-    public function getRewardsHistory(): Collection
+    public function getRewardHistory(): Collection
     {
-        return $this->rewardsHistory;
+        return $this->rewardHistory;
     }
 
-    public function addRewardsHistory(RewardHistory $rewardsHistory): static
+    public function addRewardHistory(RewardHistory $rewardHistory): static
     {
-        if (!$this->rewardsHistory->contains($rewardsHistory)) {
-            $this->rewardsHistory->add($rewardsHistory);
-            $rewardsHistory->setUserId($this);
+        if (!$this->rewardHistory->contains($rewardHistory)) {
+            $this->rewardHistory->add($rewardHistory);
+            $rewardHistory->setUser($this);
         }
 
         return $this;
     }
 
-    public function removeRewardsHistory(RewardHistory $rewardsHistory): static
+    public function removeRewardHistory(RewardHistory $rewardHistory): static
     {
-        if ($this->rewardsHistory->removeElement($rewardsHistory)) {
+        if ($this->rewardsHistory->removeElement($rewardHistory)) {
             // set the owning side to null (unless already changed)
-            if ($rewardsHistory->getUserId() === $this) {
-                $rewardsHistory->setUserId(null);
+            if ($rewardHistory->getUser() === $this) {
+                $rewardHistory->setUser(null);
             }
         }
 

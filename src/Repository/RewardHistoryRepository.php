@@ -16,11 +16,11 @@ class RewardHistoryRepository extends ServiceEntityRepository
         parent::__construct($registry, RewardHistory::class);
     }
 
-    public function findRewardsByUser($userId)
+    public function findRewardsByUser($user)
     {
         $qb = $this->createQueryBuilder('h');
-        $qb->where('h.user_id = :userId')
-            ->setParameter('userId', $userId);
+        $qb->where('h.user = :user')
+            ->setParameter('user', $user);
         return $qb->getQuery()->getResult();
     }
 

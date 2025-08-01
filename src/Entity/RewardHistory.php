@@ -15,37 +15,37 @@ class RewardHistory
 
     #[ORM\ManyToOne(inversedBy: 'rewardsHistory')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?User $user_id = null;
+    private ?User $user = null;
 
     #[ORM\ManyToOne(inversedBy: 'rewardsHistory')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Reward $reward_id = null;
+    private ?Reward $reward = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getUserId(): ?User
+    public function getUser(): ?User
     {
-        return $this->user_id;
+        return $this->user;
     }
 
-    public function setUserId(?User $user_id): static
+    public function setUser(?User $user): static
     {
-        $this->user_id = $user_id;
+        $this->user = $user;
 
         return $this;
     }
 
-    public function getRewardId(): ?Reward
+    public function getReward(): ?Reward
     {
-        return $this->reward_id;
+        return $this->reward;
     }
 
-    public function setRewardId(?Reward $reward_id): static
+    public function setReward(?Reward $reward): static
     {
-        $this->reward_id = $reward_id;
+        $this->reward = $reward;
 
         return $this;
     }
