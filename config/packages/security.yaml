@@ -17,6 +17,7 @@ security:
     access_control:
         - { path: ^/admin, roles: ROLE_ADMIN } # Restrict admin routes
         - { path: ^/rewards, roles: ROLE_USER } # Restrict user routes
-        - { path: ^/login, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: PUBLIC_ACCESS }
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
     access_denied_url: /access-denied

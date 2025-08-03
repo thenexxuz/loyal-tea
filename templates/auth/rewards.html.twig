@@ -104,7 +104,8 @@
         $('#qr-modal').modal('hide');
         $('#availableRewards').on('click', '.reward', function() {
             $('#qr-modal').modal('show');
-            $('#qr').html("<img src=\"http://api.qrserver.com/v1/create-qr-code/?data='"+encodeURI("http://localhost:8000/redeem/{{ app.user.id }}/"+$(this).data('reward-id'))+"&size=450x450\" />");
+            $('#qr').html("<img src=\"http://api.qrserver.com/v1/create-qr-code/?data='"+encodeURI("http://localhost:8000/redeem/{{ app.user.id }}/"+$(this).data('reward-id'))+"&size=450x450\" />")
+                .append('<br/><a href="http://localhost:8000/redeem/{{ app.user.id }}/'+$(this).data('reward-id')+'">Or click this link.</a>');
         });
     </script>
 {% endblock %}

@@ -2,6 +2,7 @@
 namespace App\Controller;
 
 use App\Entity\Reward;
+use App\Entity\RewardHistory;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,6 +17,7 @@ class AdminController extends AbstractController
         return $this->render('auth/admin.html.twig',[
             'rewards' => $em->getRepository(Reward::class)->findAll(),
             'users' => $em->getRepository(User::class)->findAll(),
+            'redeemedRewards' => $em->getRepository(RewardHistory::class)->findAll(),
         ]);
     }
 }
