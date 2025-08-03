@@ -57,13 +57,13 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for reward in redeemedRewards %}
+                        {% for rewardHistoryItem in redeemedRewards %}
                             <tr>
                                 <td>
-                                    {{ reward.name }}
+                                    {{ rewardHistoryItem.reward.getName() }}
                                 </td>
                                 <td>
-                                    {{ reward.redeemed_on }}
+                                    {{ rewardHistoryItem.getCreatedAt()|date('Y-m-d H:i:s') }}
                                 </td>
                             </tr>
                         {% else %}

@@ -22,17 +22,37 @@ class RewardController extends AbstractController
     public function index(User $user, EntityManagerInterface $em, SerializerInterface $serializer): JsonResponse
     {
         $data = [];
+        $rewardHistory = $user->getRewardHistory();
+
+        // iterate over all eligible rewards
+//        dd($em->getRepository(Reward::class)->matching(Criteria::create()->where(Criteria::expr()->lte('point_amt', $user->getLoyaltyPoints())))->toArray());
         foreach ($em->getRepository(Reward::class)->matching(Criteria::create()->where(Criteria::expr()->lte('point_amt', $user->getLoyaltyPoints())))->toArray() as $reward) {
-            $data[] = [
-                'id' => $reward->getId(),
-                'name' => $reward->getName(),
-                'description' => $reward->getDescription(),
-                'point_amt' => $reward->getPointAmt(),
-                'multiple' => $reward->isMultiple(),
-                'enabled' => $reward->isEnabled(),
-            ];
+            $addReward = $reward->isEnabled();
+            $inHistory = false;
+            foreach ($rewardHistory as $rewardHistoryItem) {
+                $rewardItem = $rewardHistoryItem->getReward();
+                $inHistory = true;
+                if ($rewardItem->getId() === $reward->getId()) {
+                    // allow the reward if the reward is eligible to be redeemed multiple times
+                    $addReward = $addReward && $rewardItem->isMultiple();
+
+                }
+            }
+
+            if ($addReward || ($reward->isEnabled() && !$inHistory)) {
+                $data[] = [
+                    'id' => $reward->getId(),
+                    'name' => $reward->getName(),
+                    'description' => $reward->getDescription(),
+                    'point_amt' => $reward->getPointAmt(),
+                    'multiple' => $reward->isMultiple(),
+                    'enabled' => $reward->isEnabled(),
+                ];
+            }
         }
 
         return new JsonResponse($serializer->serialize($data, 'json'), Response::HTTP_OK, [], true);
     }
+
+
 }

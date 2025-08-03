@@ -44,9 +44,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'user')]
     private Collection $rewardHistory;
 
+    /**
+     * @var Collection<int, RewardHistory>
+     */
+    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'user')]
+    private Collection $rewardHistories;
+
     public function __construct()
     {
         $this->rewardHistory = new ArrayCollection();
+        $this->rewardHistories = new ArrayCollection();
     }
 
     public function getId(): ?string
@@ -143,15 +150,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, RewardHistory>
      */
-    public function getRewardHistory(): Collection
+    public function getRewardHistories(): Collection
     {
-        return $this->rewardHistory;
+        return $this->rewardHistories;
     }
 
     public function addRewardHistory(RewardHistory $rewardHistory): static
     {
-        if (!$this->rewardHistory->contains($rewardHistory)) {
-            $this->rewardHistory->add($rewardHistory);
+        if (!$this->rewardHistories->contains($rewardHistory)) {
+            $this->rewardHistories->add($rewardHistory);
             $rewardHistory->setUser($this);
         }
 
@@ -160,7 +167,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function removeRewardHistory(RewardHistory $rewardHistory): static
     {
-        if ($this->rewardsHistory->removeElement($rewardHistory)) {
+        if ($this->rewardHistories->removeElement($rewardHistory)) {
             // set the owning side to null (unless already changed)
             if ($rewardHistory->getUser() === $this) {
                 $rewardHistory->setUser(null);

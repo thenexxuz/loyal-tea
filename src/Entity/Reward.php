@@ -37,9 +37,16 @@ class Reward
     #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'reward_id')]
     private Collection $rewardsHistory;
 
+    /**
+     * @var Collection<int, RewardHistory>
+     */
+    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'reward')]
+    private Collection $rewardHistories;
+
     public function __construct()
     {
         $this->rewardsHistory = new ArrayCollection();
+        $this->rewardHistories = new ArrayCollection();
     }
 
     public function getId(): ?string
@@ -138,6 +145,36 @@ class Reward
             // set the owning side to null (unless already changed)
             if ($rewardsHistory->getReward() === $this) {
                 $rewardsHistory->setReward(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RewardHistory>
+     */
+    public function getRewardHistories(): Collection
+    {
+        return $this->rewardHistories;
+    }
+
+    public function addRewardHistory(RewardHistory $rewardHistory): static
+    {
+        if (!$this->rewardHistories->contains($rewardHistory)) {
+            $this->rewardHistories->add($rewardHistory);
+            $rewardHistory->setReward($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRewardHistory(RewardHistory $rewardHistory): static
+    {
+        if ($this->rewardHistories->removeElement($rewardHistory)) {
+            // set the owning side to null (unless already changed)
+            if ($rewardHistory->getReward() === $this) {
+                $rewardHistory->setReward(null);
             }
         }
 
