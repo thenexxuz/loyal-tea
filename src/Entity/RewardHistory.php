@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\RewardHistoryRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RewardHistoryRepository::class)]
@@ -13,39 +14,61 @@ class RewardHistory
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(inversedBy: 'rewardsHistory')]
+    #[ORM\ManyToOne(inversedBy: 'rewardHistories')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?User $user_id = null;
+    private ?User $user = null;
 
-    #[ORM\ManyToOne(inversedBy: 'rewardsHistory')]
+    #[ORM\ManyToOne(inversedBy: 'rewardHistories')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Reward $reward_id = null;
+    private ?Reward $reward = null;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $created_at = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getUserId(): ?User
+    public function setId(string $id): static
     {
-        return $this->user_id;
-    }
-
-    public function setUserId(?User $user_id): static
-    {
-        $this->user_id = $user_id;
+        $this->id = $id;
 
         return $this;
     }
 
-    public function getRewardId(): ?Reward
+    public function getUser(): ?User
     {
-        return $this->reward_id;
+        return $this->user;
     }
 
-    public function setRewardId(?Reward $reward_id): static
+    public function setUser(?User $user): static
     {
-        $this->reward_id = $reward_id;
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getReward(): ?Reward
+    {
+        return $this->reward;
+    }
+
+    public function setReward(?Reward $reward): static
+    {
+        $this->reward = $reward;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->created_at;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $created_at): static
+    {
+        $this->created_at = $created_at;
 
         return $this;
     }

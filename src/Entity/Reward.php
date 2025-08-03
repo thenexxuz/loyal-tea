@@ -11,8 +11,9 @@ use Doctrine\ORM\Mapping as ORM;
 class Reward
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(type: 'guid')]
+    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
+    #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
     private ?string $id = null;
 
     #[ORM\Column(length: 255)]
@@ -36,9 +37,16 @@ class Reward
     #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'reward_id')]
     private Collection $rewardsHistory;
 
+    /**
+     * @var Collection<int, RewardHistory>
+     */
+    #[ORM\OneToMany(targetEntity: RewardHistory::class, mappedBy: 'reward')]
+    private Collection $rewardHistories;
+
     public function __construct()
     {
         $this->rewardsHistory = new ArrayCollection();
+        $this->rewardHistories = new ArrayCollection();
     }
 
     public function getId(): ?string
@@ -125,7 +133,7 @@ class Reward
     {
         if (!$this->rewardsHistory->contains($rewardsHistory)) {
             $this->rewardsHistory->add($rewardsHistory);
-            $rewardsHistory->setRewardId($this);
+            $rewardsHistory->setReward($this);
         }
 
         return $this;
@@ -135,8 +143,38 @@ class Reward
     {
         if ($this->rewardsHistory->removeElement($rewardsHistory)) {
             // set the owning side to null (unless already changed)
-            if ($rewardsHistory->getRewardId() === $this) {
-                $rewardsHistory->setRewardId(null);
+            if ($rewardsHistory->getReward() === $this) {
+                $rewardsHistory->setReward(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RewardHistory>
+     */
+    public function getRewardHistories(): Collection
+    {
+        return $this->rewardHistories;
+    }
+
+    public function addRewardHistory(RewardHistory $rewardHistory): static
+    {
+        if (!$this->rewardHistories->contains($rewardHistory)) {
+            $this->rewardHistories->add($rewardHistory);
+            $rewardHistory->setReward($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRewardHistory(RewardHistory $rewardHistory): static
+    {
+        if ($this->rewardHistories->removeElement($rewardHistory)) {
+            // set the owning side to null (unless already changed)
+            if ($rewardHistory->getReward() === $this) {
+                $rewardHistory->setReward(null);
             }
         }
 

@@ -18,7 +18,7 @@ class AuthenticatedController extends AbstractController
             'rewards' => $em->getRepository(Reward::class)->matching(
                 Criteria::create()->where(Criteria::expr()->lte('point_amt', $this->getUser()->getLoyaltyPoints()))
             ),
-            'redeemedRewards' => $em->getRepository(RewardHistory::class)->findRewardsByUser($this->getUser()->getId()),
+            'redeemedRewards' => $this->getUser()->getRewardHistories(),
         ]);
     }
 }
