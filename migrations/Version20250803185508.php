@@ -25,7 +25,7 @@ final class Version20250803185508 extends AbstractMigration
                 id INT AUTO_INCREMENT NOT NULL,
                 user_id CHAR(36) NOT NULL COMMENT \'(DC2Type:guid)\',
                 reward_id CHAR(36) NOT NULL COMMENT \'(DC2Type:guid)\',
-                created_at DATETIME NOT NULL COMMENT \'(DC2Type:datetime_immutable)\' DEFAULT CURRENT_TIMESTAMP,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                 INDEX IDX_CD0D8DB3A76ED395 (user_id),
                 INDEX IDX_CD0D8DB3E466ACA1 (reward_id),
                 PRIMARY KEY(id)

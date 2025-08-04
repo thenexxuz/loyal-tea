@@ -1,0 +1,63 @@
+{% extends "base.html.twig" %}
+
+{% block title %} - Register{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Register</h1>
+                {% if form.vars.errors|length > 0 %}
+                    <div class="alert alert-danger">
+                        {% for error in form.vars.errors %}
+                            {{ error.message }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {{ form_start(form) }}
+                    <input type="hidden" name="token" value="{{ csrf_token('register') }}" />
+                    <div class="form-group">
+                        {{ form_row(form.username, {
+                            'label': 'Username',
+                            'error_item_class': 'text-danger',
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_row(form.email, {
+                            'label': 'Email',
+                            'error_item_class': 'text-danger',
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_row(form.password.first, {
+                            'label': 'Password',
+                            'error_item_class': 'text-danger',
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_row(form.password.second, {
+                            'label': 'Confirm Password',
+                            'error_item_class': 'text-danger',
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Register
+                    </button>
+                {{ form_end(form) }}
+                <p>Already have an account? <a href="{{ path('app_login') }}">Log in</a></p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

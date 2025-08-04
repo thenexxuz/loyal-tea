@@ -20,10 +20,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
     private ?string $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $email = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $username = null;
 
     #[ORM\Column(type: 'json')]
@@ -32,8 +32,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $password = null;
 
-    #[ORM\Column(type: Types::BIGINT)]
-    private ?string $loyalty_points = null;
+    #[ORM\Column(type: Types::BIGINT, options: ['default' => 0])]
+    private ?int $loyalty_points = 0;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?DateTime $created_at = null;
@@ -54,6 +54,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->rewardHistory = new ArrayCollection();
         $this->rewardHistories = new ArrayCollection();
+        $this->setLoyaltyPoints(0); // Set default for new instances
     }
 
     public function getId(): ?string
