@@ -7,8 +7,6 @@
         <div class="row">
             <div class="col-md-12">
                 <h1>Admin Dashboard</h1>
-
-
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-md-12">
@@ -45,7 +43,7 @@
                                             </thead>
                                             <tbody>
                                             {% for reward in rewards %}
-                                                <tr>
+                                                <tr class="reward" data-reward-id="{{ reward.getId() }}">
                                                     <td>
                                                         {{ reward.getName() }}
                                                     </td>
@@ -91,7 +89,7 @@
                                             </thead>
                                             <tbody>
                                             {% for user in users %}
-                                                <tr>
+                                                <tr class="user" data-user-id="{{ user.getId() }}">
                                                     <td>
                                                         {{ user.getUsername() }}
                                                     </td>
@@ -134,7 +132,7 @@
                                             </thead>
                                             <tbody>
                                             {% for rewardHistoryItem in redeemedRewards %}
-                                                <tr>
+                                                <tr class="history" data-history-id="{{ rewardHistoryItem.getId() }}">
                                                     <td>
                                                         {{ rewardHistoryItem.reward.getName() }}
                                                     </td>
@@ -163,4 +161,71 @@
             </div>
         </div>
     </div>
+
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="modal fade" id="modal-update-user" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="myModalLabel">
+                                    Update User Loyalty Points
+                                </h5>
+                                <button type="button" class="close" data-dismiss="modal">
+                                    <span aria-hidden="true">×</span>
+                                </button>
+                            </div>
+                            <form id="update_user_loyalty_points">
+                                <div class="modal-body">
+                                    <input type="hidden" id="user_token" value="{{ csrf_token('api_update_user_loyalty_points') }}" />
+                                    <div class="form-group">
+                                        <label for="loyalty_points">
+                                            Total Points
+                                        </label>
+                                        <input type="number" min="0" class="form-control" id="user_loyalty_points" name="_loyalty_points" />
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-primary" id="update-user">
+                                        Save changes
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                        Close
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    <script type="application/javascript">
+        $('.user').on('click', function() {
+            $('#modal-update-user').modal('show');
+            $('#update_user_loyalty_points').data('userId', $(this).data('userId'))
+        });
+
+        $('#update_user_loyalty_points').on('submit', function() {
+
+            $.ajax({
+                url: '/api/users/'+$('#update_user_loyalty_points').data('userId')+'/loyalty-points',
+                method: 'PUT',
+                data: {
+                    _token: $('#user_token').val(),
+                    loyaltyPoints: $('#user_loyalty_points').val(),
+                },
+                success: function() {
+                    debugger;
+                },
+            });
+            e.preventDefault();
+            e.stopPropagation();
+        });
+    </script>
 {% endblock %}

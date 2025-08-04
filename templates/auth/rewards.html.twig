@@ -10,71 +10,87 @@
                 <p>
                     Your point total is: {{ app.user.getLoyaltyPoints() }}
                 </p>
-                <div>
-                    <h3>Available Rewards</h3>
-                    <table class="table table-striped table-hover" id="availableRewards">
-                        <thead>
-                        <tr>
-                            <td>
-                                Reward
-                            </td>
-                            <td>
-                                Point Amt
-                            </td>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {% for reward in rewards %}
-                            <tr class="reward" data-reward-id="{{ reward.getId() }}" data-reward-name="{{ reward.name }}">
-                                <td>
-                                    {{ reward.name }}
-                                </td>
-                                <td>
-                                    {{ reward.getPointAmt() }}
-                                </td>
-                            </tr>
-                        {% else %}
-                            <tr>
-                                <td colspan="2">
-                                    No Rewards available currently
-                                </td>
-                            </tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-                <div>
-                    <h3>Redeemed Rewards</h3>
-                    <table class="table table-striped table-hover">
-                        <thead>
-                        <tr>
-                            <td>
-                                Reward
-                            </td>
-                            <td>
-                                Redeemed On
-                            </td>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {% for rewardHistoryItem in redeemedRewards %}
-                            <tr>
-                                <td>
-                                    {{ rewardHistoryItem.reward.getName() }}
-                                </td>
-                                <td>
-                                    {{ rewardHistoryItem.getCreatedAt()|date('Y-m-d H:i:s') }}
-                                </td>
-                            </tr>
-                        {% else %}
-                            <tr>
-                                <td colspan="2">
-                                    No redeemed rewards yet
-                                </td>
-                            </tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="tabbable" id="rewards">
+                                <ul class="nav nav-tabs">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" href="#available" data-toggle="tab">Available Rewards</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#history" data-toggle="tab">Redeemed Rewards</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div class="tab-pane active" id="available">
+                                        <table class="table table-striped table-hover" id="availableRewards">
+                                            <thead>
+                                            <tr>
+                                                <td>
+                                                    Reward
+                                                </td>
+                                                <td>
+                                                    Point Amt
+                                                </td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for reward in rewards %}
+                                                <tr class="reward" data-reward-id="{{ reward.getId() }}" data-reward-name="{{ reward.name }}">
+                                                    <td>
+                                                        {{ reward.name }}
+                                                    </td>
+                                                    <td>
+                                                        {{ reward.getPointAmt() }}
+                                                    </td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="2">
+                                                        No Rewards available currently
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="tab-pane" id="history">
+                                        <table class="table table-striped table-hover">
+                                            <thead>
+                                            <tr>
+                                                <td>
+                                                    Reward
+                                                </td>
+                                                <td>
+                                                    Redeemed On
+                                                </td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for rewardHistoryItem in redeemedRewards %}
+                                                <tr>
+                                                    <td>
+                                                        {{ rewardHistoryItem.reward.getName() }}
+                                                    </td>
+                                                    <td>
+                                                        {{ rewardHistoryItem.getCreatedAt()|date('Y-m-d H:i:s') }}
+                                                    </td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="2">
+                                                        No redeemed rewards yet
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -89,7 +105,9 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <p><div id="qr"></div></p>
+                    <p>
+                        <div id="qr"></div>
+                    </p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -104,8 +122,8 @@
         $('#qr-modal').modal('hide');
         $('#availableRewards').on('click', '.reward', function() {
             $('#qr-modal').modal('show');
-            $('#qr').html("<img src=\"http://api.qrserver.com/v1/create-qr-code/?data='"+encodeURI("http://localhost:8000/redeem/{{ app.user.id }}/"+$(this).data('reward-id'))+"&size=450x450\" />")
-                .append('<br/><a href="http://localhost:8000/redeem/{{ app.user.id }}/'+$(this).data('reward-id')+'">Or click this link.</a>');
+            $('#qr').html("<img src=\"http://api.qrserver.com/v1/create-qr-code/?data='"+encodeURI("http://localhost:8000/api/reward/{{ app.user.id }}/"+$(this).data('reward-id'))+"&size=450x450\" />")
+                .append('<br/><a href="http://localhost:8000/api/reward/{{ app.user.id }}/'+$(this).data('reward-id')+'">Or click this link.</a>');
         });
     </script>
 {% endblock %}
